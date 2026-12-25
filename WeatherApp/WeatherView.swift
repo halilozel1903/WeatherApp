@@ -2,6 +2,7 @@ import SwiftUI
 
 struct WeatherView: View {
     @State private var search = ""
+    @State private var isSearching = false
     /// The city of the last search. It is stored, so the app opens with it.
     @AppStorage("city") private var city = "Istanbul"
     @State private var place: Place?
@@ -32,10 +33,11 @@ struct WeatherView: View {
                 }
             }
             .navigationTitle(place?.title ?? "Weather")
-            .searchable(text: $search, prompt: "City")
+            .searchable(text: $search, isPresented: $isSearching, prompt: "City")
             .onSubmit(of: .search) {
                 let name = search.trimmingCharacters(in: .whitespacesAndNewlines)
                 if !name.isEmpty { city = name }
+                isSearching = false
             }
             .refreshable { await load() }
             .task(id: city) { await load() }
