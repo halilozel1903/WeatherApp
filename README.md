@@ -1,45 +1,31 @@
-# Weather Forecast App ☀️ 🌤️ ⛅️ 🌥️ ☁️ 🌦️ 🌧️ ⛈️ 🌩️ 🌨️ ❄️
+# Weather App
 
-![Weather App](https://i.ytimg.com/vi/MdIfZJ08g2I/maxresdefault.jpg)
+[![CI](https://github.com/halilozel1903/WeatherApp/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/WeatherApp/actions/workflows/ci.yml)
 
-- It's an iOS application that shows real-time weather conditions.
-- It is a project written in Swift-5.9.
-- There is support for iOS 17.
-- Weather data is retrieved using OpenWeather API.
-- API: https://openweathermap.org/api 
-- Structures such as API and JSON were used.
-- Components such as Table View, Text Field, Label and Button were used in the design part.
+The weather now and in the next days for any city. Written in SwiftUI with async/await.
 
-## Screenshots 🖼
-<img src="https://github.com/halilozel1903/WeatherApp/blob/master/screen-1.png" width="250"/> <img src="https://github.com/halilozel1903/WeatherApp/blob/master/screen-2.png" width="250"/> <img src="https://github.com/halilozel1903/WeatherApp/blob/master/screen-3.png" width="250"/>
+| Weather in a city |
+| :---: |
+| <img src="docs/screenshots/weather.png" width="220" alt="Weather in a city"> |
 
-## Donation 💸
+The screenshot shows live data.
 
-If this project help 💁 you to develop, you can give me a cup of coffee. ☕
+## How it works
 
-[!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/halilozel1903)
+- [`WeatherService.swift`](WeatherApp/WeatherService.swift) finds the city and reads its weather from [Open-Meteo](https://open-meteo.com). The service is free for non-commercial use and needs no key.
+- [`Forecast.swift`](WeatherApp/Forecast.swift) has the models and turns WMO weather codes into a text and an SF Symbol.
+- [`WeatherView.swift`](WeatherApp/WeatherView.swift) is the screen. Pull down to refresh. The app remembers the last city.
 
-## License ℹ️
-```
-MIT License
+[SimpleWeatherApp](https://github.com/halilozel1903/SimpleWeatherApp) does something similar with UIKit.
 
-Copyright (c) 2023 Halil OZEL
+## Build
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Open `WeatherApp.xcodeproj` in Xcode 27 and run the app on iOS 17 or later. There are no dependencies.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+## Support
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-```
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
+
+## License
+
+[MIT](LICENSE). Weather data by [Open-Meteo.com](https://open-meteo.com), licensed under CC BY 4.0.
