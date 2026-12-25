@@ -20,7 +20,7 @@ struct WeatherView: View {
                     }
                 }
                 if let forecast {
-                    Section { CurrentWeather(current: forecast.current) }
+                    Section(place?.title ?? "") { CurrentWeather(current: forecast.current) }
                     Section {
                         ForEach(forecast.days) { DayRow(day: $0) }
                     } header: {
@@ -32,7 +32,7 @@ struct WeatherView: View {
                     ProgressView().frame(maxWidth: .infinity)
                 }
             }
-            .navigationTitle(place?.title ?? "Weather")
+            .navigationTitle(place?.name ?? "Weather")
             .searchable(text: $search, isPresented: $isSearching, prompt: "City")
             .onSubmit(of: .search) {
                 let name = search.trimmingCharacters(in: .whitespacesAndNewlines)
