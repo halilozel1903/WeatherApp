@@ -4,7 +4,9 @@
 
 The weather now and in the next days for any city. Written in SwiftUI with async/await.
 
-<!-- shots -->
+| Weather in a city |
+| :---: |
+| <img src="docs/screenshots/weather.png" width="220" alt="Weather in a city"> |
 
 The screenshot shows live data.
 
